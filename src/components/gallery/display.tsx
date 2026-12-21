@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Download, X } from 'lucide-react';
 import Image from 'next/image';
 import { useCallback, useEffect, useState } from 'react';
 import Footer from '../ui/footer';
@@ -12,7 +12,17 @@ const GalleryDisplay: React.FC<{
   isLoadingMore: boolean;
   displayedCount: number;
   setDisplayedCount: React.Dispatch<React.SetStateAction<number>>;
-}> = ({ images, title, onLoadMore, hasMore, isLoadingMore, displayedCount, setDisplayedCount }) => {
+  allowDownload: boolean;
+}> = ({
+  images,
+  title,
+  onLoadMore,
+  hasMore,
+  isLoadingMore,
+  displayedCount,
+  setDisplayedCount,
+  allowDownload,
+}) => {
   const [currentIndex, setCurrentIndex] = useState<number | null>(null);
   const [direction, setDirection] = useState<number>(0);
   const [loadedImages, setLoadedImages] = useState<Set<string>>(new Set());
@@ -33,6 +43,11 @@ const GalleryDisplay: React.FC<{
     setDirection(1);
     setCurrentIndex((prev) => (prev! + 1) % images.length);
   }, [images.length]);
+
+  const handleDownloadCurrentImage = useCallback(() => {
+    if (currentIndex === null) return;
+    window.open(`/api/gallery?uuid=${images[currentIndex].uuid}`);
+  }, [currentIndex, images]);
 
   useEffect(() => {
     const handleKeyDown = (event) => {
@@ -114,6 +129,17 @@ const GalleryDisplay: React.FC<{
                 >
                   <X />
                 </button>
+
+                {allowDownload && (
+                  <button
+                    className="text-primary bg-secondary hover:bg-accent absolute top-4 left-4 z-100 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-xl"
+                    onClick={handleDownloadCurrentImage}
+                    aria-label="Bild herunterladen"
+                    title="Bild herunterladen"
+                  >
+                    <Download />
+                  </button>
+                )}
 
                 {images.length > 1 && (
                   <>

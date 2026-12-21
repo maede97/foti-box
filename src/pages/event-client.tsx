@@ -8,7 +8,8 @@ const EventPageClient: React.FC<{
   eventName: string;
   eventSlug: string;
   doesNotRequirePassword: boolean;
-}> = ({ eventName, eventSlug, doesNotRequirePassword }) => {
+  allowDownload: boolean;
+}> = ({ eventName, eventSlug, doesNotRequirePassword, allowDownload }) => {
   const [images, setImages] = useState<{ uuid: string; aspectRatio?: number }[]>([]);
   const [error, setError] = useState('');
   const [loggedIn, setLoggedIn] = useState(doesNotRequirePassword);
@@ -89,6 +90,7 @@ const EventPageClient: React.FC<{
           isLoadingMore={isLoadingMore}
           displayedCount={displayedCount}
           setDisplayedCount={setDisplayedCount}
+          allowDownload={allowDownload}
         />
       )}{' '}
     </div>
