@@ -42,6 +42,7 @@ const EventPage: React.FC<{ params: ParamsType }> = async ({ params }) => {
       eventName={dbEvent.name}
       eventSlug={slug}
       doesNotRequirePassword={doesNotRequirePassword}
+      allowDownload={dbEvent.allow_download}
     />
   );
 };
